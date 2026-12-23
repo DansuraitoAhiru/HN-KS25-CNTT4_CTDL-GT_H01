@@ -71,4 +71,28 @@ class LinkedQueue:
         """PHA 2 (Mục 4.6). Khách tiêm có mã tiêm chủng value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
         # PHA_2
-        pass
+        
+        current = self.head          # current dùng để duyệt, bắt đầu từ node đầu hàng
+        prev = None                  # prev giữ node đứng ngay trước current; đầu hàng chưa có node trước
+
+        while current is not None:   # tiếp tục khi vẫn còn node để kiểm tra
+            if current.value == value:  # kiểm tra node hiện tại có đúng mã khách cần rời hàng không
+
+                if prev is None:     # prev None nghĩa là node cần xóa đang ở đầu hàng
+                    self.head = current.next  # bỏ node đầu bằng cách cho head trỏ sang node kế tiếp
+                else:                # trường hợp node cần xóa không nằm ở đầu hàng
+                    prev.next = current.next  # nối node trước với node sau, bỏ current khỏi chuỗi
+
+                if current is self.tail:  # nếu node bị xóa chính là node cuối hàng
+                    self.tail = prev      # node đứng trước trở thành node cuối mới
+
+                self._size -= 1       # xóa thành công đúng một node nên giảm số lượng đi một
+                if self.head is None: # nếu sau khi xóa head rỗng thì hàng không còn node nào
+                    self.tail = None  # hàng rỗng phải có cả head và tail cùng bằng None
+
+                return True           # đã xóa node đầu tiên khớp value, kết thúc ngay
+
+            prev = current             # chưa tìm thấy thì current hiện tại trở thành node đứng trước
+            current = current.next     # chuyển sang node tiếp theo để tiếp tục tìm
+
+        return False                   # duyệt hết mà không thấy value thì báo thất bại, không đổi hàng
